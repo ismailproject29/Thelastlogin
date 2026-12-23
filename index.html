@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Last Login</title>
 <meta name="claude:search" content="The Last Login adalah game escape room digital berbahasa Indonesia untuk satu pemain. Pemain menyelidiki komputer seorang programmer fiktif yang hilang lewat lima chapter teka-teki, dengan hint, timer, skor, dan ending. Tampilan gelap bergaya misteri teknologi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Adrian menghilang. Pecahkan 5 teka-teki dan temukan login terakhirnya.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Last Login — Bisakah kamu memecahkan kasusnya?">
+<meta property="og:description" content="Adrian menghilang. Pecahkan 5 teka-teki dan temukan login terakhirnya.">
+<meta property="og:url" content="https://thelastlogin-five.vercel.app">
+<meta property="og:image" content="https://thelastlogin-five.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--navy:#101B35;--blue:#2563EB;--cyan:#22D3EE;--bg:#0F172A;--ok:#10B981;--warn:#F59E0B;--tx:#E2E8F0;--mut:#94A3B8}
 *{box-sizing:border-box}
@@ -46,10 +54,14 @@ h1{text-align:center;text-shadow:2px 0 #f43f5e,-2px 0 var(--cyan);animation:gl 3
 .stamp{display:block;width:max-content;margin:24px auto;border:5px solid var(--ok);color:var(--ok);font-size:1.8rem;font-weight:800;padding:6px 18px;border-radius:8px;transform:rotate(-8deg);animation:st .5s ease-out}
 @keyframes st{from{transform:scale(3) rotate(10deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#mute{position:fixed;right:10px;bottom:10px;width:46px;margin:0;background:var(--navy);border:1px solid #334a7d;border-radius:50%;z-index:9}
+a.btn{display:block;text-align:center;background:var(--ok);color:#04261b;font-weight:700;text-decoration:none;border-radius:10px;padding:11px;margin-top:8px}
+.term{min-height:190px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--cyan);background:#050a16}
 </style>
 </head>
 <body>
 <main id="app" aria-live="polite"></main>
+<button id="mute" type="button" aria-label="Suara"></button>
 <noscript>Game ini membutuhkan JavaScript.</noscript>
 <script>
 const CH=[
@@ -125,13 +137,21 @@ const BOARD=`<svg viewBox="0 0 340 300" role="img" aria-label="Papan detektif ka
 <g transform="translate(150 222)" fill="none" stroke="#111827" stroke-width="7"><circle cx="22" cy="22" r="20" fill="#bae6fd88"/><path d="M36 36l22 24"/></g>
 <rect class="scan" width="340" height="14" fill="#22d3ee" opacity=".22"/></svg>`;
 const KEY="lastlogin-v1",app=document.getElementById("app");
-let S=null,tick;
+let S=null,tick,typer,ac,muted=false;
+try{muted=localStorage.getItem("lastlogin-mute")==="1"}catch(e){}
+function sfx(notes,type="square",len=.09){
+  if(muted)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    notes.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*len;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch(e){}
+}
+const mb=document.getElementById("mute"),mi=()=>mb.textContent=muted?"🔇":"🔊";mi();
+mb.onclick=()=>{muted=!muted;mi();try{localStorage.setItem("lastlogin-mute",muted?"1":"0")}catch(e){}sfx([660])};
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const add=(...n)=>{app.append(...n);return n[0]};
-const btn=(t,fn,cls)=>{const b=el("button",t,cls);b.type="button";b.onclick=fn;return b};
-const clear=()=>{clearInterval(tick);app.textContent="";scrollTo(0,0)};
+const btn=(t,fn,cls)=>{const b=el("button",t,cls);b.type="button";b.onclick=()=>{sfx([520],"sine",.05);fn()};return b};
+const clear=()=>{clearInterval(tick);clearInterval(typer);app.textContent="";scrollTo(0,0)};
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const hintsUsed=()=>S.hints.reduce((a,b)=>a+b,0);
 function score(){
@@ -148,9 +168,27 @@ function home(){
   add(el("div","CARA MAIN: buka file bukti, pecahkan teka-teki, ketik jawaban. 5 chapter, sekitar 15–30 menit.\n\nSkor: 100, 150, 200, 250, 300 per chapter. Hint -25 (maks. 3 per chapter). Salah jawab tidak mengurangi skor. Bonus waktu: +100 jika selesai dalam 15 menit, berkurang bertahap sampai 0 di menit ke-30.","card")).style.whiteSpace="pre-line";
   if(S){add(btn(S.done===5?"Lihat hasil":"Lanjutkan ("+S.name+")",()=>S.done===5?result():chapter()),btn("Mulai dari awal",()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}home()},"sec"));return}
   const i=el("input");i.placeholder="Nickname investigator";i.maxLength=20;i.setAttribute("aria-label","Nickname");
-  const go=()=>{S={name:i.value.trim()||"Investigator",start:Date.now(),end:0,done:0,hints:[0,0,0,0,0]};save();chapter()};
+  const go=()=>{sfx([440,660],"sine");intro(i.value.trim()||"Investigator")};
   i.onkeydown=e=>{if(e.key==="Enter")go()};
   add(i,btn("🔍 Start Investigation",go));app.insertBefore(i,app.children[3]);app.insertBefore(app.lastChild,i.nextSibling);
+}
+function intro(name){
+  const lines=[
+   "> 12 MARET 2045, 23:47\n> NEXORA DIGITAL\n\nAkun programmer senior ADRIAN login untuk terakhir kalinya.\n\nPuluhan file terhapus.",
+   "Keesokan paginya, mejanya kosong.\n\nPolisi belum menemukan apa pun. Kantor bilang: Adrian menghapus data lalu kabur.",
+   "Sebuah pesan masuk ke perangkatmu:\n\n\"Kalau kamu membaca ini, seseorang sudah menghapus kebenaran. Jangan percaya yang kamu lihat.\"",
+   "Investigator "+name+",\nkomputer Adrian sekarang ada di tanganmu.\n\nWaktu mulai berjalan saat kamu masuk."];
+  let n=0;
+  const start=()=>{S={name,start:Date.now(),end:0,done:0,hints:[0,0,0,0,0]};save();chapter()};
+  const show=()=>{
+    clear();add(el("div","BRIEFING "+(n+1)+"/"+lines.length,"cy"));
+    const box=add(el("div",null,"card term")),t=lines[n];let k=0;
+    box.onclick=()=>{clearInterval(typer);box.textContent=t};
+    typer=setInterval(()=>{k+=2;box.textContent=t.slice(0,k);if(k%8===0)sfx([1200],"square",.015);if(k>=t.length)clearInterval(typer)},40);
+    add(btn(n<lines.length-1?"Lanjut ▶":"🖥️ Masuk ke komputer Adrian",()=>{if(++n<lines.length)show();else start()}));
+    if(n<lines.length-1)add(btn("Lewati intro",start,"sec"));
+  };
+  show();
 }
 function chapter(){
   clear();
@@ -170,8 +208,8 @@ function chapter(){
   const msg=el("div",null,"msg");
   const check=()=>{
     const v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-    if(!c.a.includes(v)){msg.textContent=v?"✖ Akses ditolak. Periksa lagi buktinya.":"Ketik jawaban dulu.";msg.style.color="var(--warn)";i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");return}
-    S.done++;if(S.done===5)S.end=Date.now();save();solved(n);
+    if(!c.a.includes(v)){msg.textContent=v?"✖ Akses ditolak. Periksa lagi buktinya.":"Ketik jawaban dulu.";msg.style.color="var(--warn)";sfx([180,120],"sawtooth",.15);i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");return}
+    S.done++;if(S.done===5)S.end=Date.now();save();sfx([523,659,784,1047],"triangle",.12);solved(n);
   };
   i.onkeydown=e=>{if(e.key==="Enter")check()};
   add(el("p",c.q,"mut"),i,btn("Kirim jawaban",check),msg);
@@ -191,6 +229,17 @@ function ending(){
   add(el("div",null,"card")).append(el("pre",END));
   add(btn("Lihat hasil",result));
 }
+function shareCard(s,ms){
+  const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
+  const t=(str,y,size,color,w="700")=>{x.fillStyle=color;x.font=w+" "+size+"px system-ui,sans-serif";x.textAlign="center";x.fillText(str,540,y,960)};
+  x.fillStyle="#0F172A";x.fillRect(0,0,1080,1920);x.strokeStyle="#22D3EE";x.lineWidth=8;x.strokeRect(50,50,980,1820);
+  t("KASUS #2045",300,44,"#22D3EE");t("THE LAST LOGIN",410,104,"#fff","800");
+  x.save();x.translate(540,640);x.rotate(-.12);x.strokeStyle=x.fillStyle="#10B981";x.lineWidth=12;x.strokeRect(-360,-80,720,160);x.font="800 80px system-ui,sans-serif";x.textAlign="center";x.fillText("TERPECAHKAN",0,28);x.restore();
+  t("Investigator",870,44,"#94A3B8","400");t(S.name,950,76,"#fff");
+  t(String(s.total),1230,240,"#22D3EE","800");t("dari 1.100 poin",1310,48,"#94A3B8","400");
+  t("Waktu "+fmt(ms),1440,56,"#fff");t("Bisa kalahkan aku?",1630,64,"#F59E0B","800");t("thelastlogin-five.vercel.app",1730,46,"#fff","400");
+  return c;
+}
 function result(){
   clear();
   const s=score(),ms=S.end-S.start,h=hintsUsed();
@@ -201,6 +250,17 @@ function result(){
   if(ms<900000)ach.push("⚡ Speed Runner");
   if(s.total===1100)ach.push("💎 Perfect Investigation");
   add(el("div",ach.join("\n"),"card")).style.whiteSpace="pre-line";
+  const url="https://thelastlogin-five.vercel.app",text="Aku memecahkan kasus The Last Login! Skor "+s.total+"/1100, waktu "+fmt(ms)+". Bisa kalahkan aku? "+url;
+  const wa=add(el("a","📲 Bagikan ke WhatsApp","btn"));wa.href="https://wa.me/?text="+encodeURIComponent(text);wa.target="_blank";wa.rel="noopener";
+  const cp=add(btn("Salin teks skor",()=>{(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>cp.textContent="✓ Tersalin").catch(()=>add(el("div",text,"card")))},"sec"));
+  const card=shareCard(s,ms);let file=null;
+  card.toBlob(b=>{if(b)file=new File([b],"skor-the-last-login.png",{type:"image/png"})},"image/png");
+  let shown=false;
+  const showCard=()=>{if(shown)return;shown=true;const img=el("img");img.src=card.toDataURL("image/png");img.alt="Kartu skor";img.style.cssText="width:100%;border-radius:12px;margin-top:10px";ig.after(el("p","Tekan lama gambar di bawah, simpan, lalu upload ke Story IG.","mut"),img)};
+  const ig=add(btn("📸 Bagikan ke IG Story / lainnya",()=>{
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(e=>{if(e.name!=="AbortError")showCard()});
+    else showCard();
+  }));
   add(btn("Baca ending lagi",ending,"sec"),btn("Main lagi",()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}home()}));
 }
 window.claude?.hot?.snapshot(()=>({S}));
