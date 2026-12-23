@@ -78,7 +78,8 @@ const CH=[
  s:"Pesan itu teracak. Adrian jelas tidak mau sembarang orang membacanya.",
  f:[["pesan_tertunda.enc","MDQJDQ SHUFDBD ORJ NDQWRU.\nNDWD NXQFLQBD: PHUFXVXDU."],
     ["buku_favorit.txt","Catatan baca: Julius Caesar menyamarkan suratnya dengan menggeser huruf.\nAku suka caranya. Angka keberuntunganku sama dengan jumlah huruf pada kata \"log\"."],
-    ["coretan.txt","Untuk membaca: MUNDUR.\nContoh: D menjadi A, E menjadi B."]],
+    ["coretan.txt","Untuk membaca: MUNDUR.\nContoh: D menjadi A, E menjadi B."],
+    ["tabel_huruf.png","Cari huruf SANDI (atas), lalu baca huruf ASLI (bawah)."]],
  q:"Kata kuncinya (satu kata)",a:["MERCUSUAR"],
  h:["Ini sandi geser huruf (Caesar Cipher).","Geser setiap huruf 3 posisi ke belakang dalam alfabet.","Fokus ke kata terakhir: P→M, H→E, U→R, lalu lanjutkan."],
  r:"Pesan terbaca: JANGAN PERCAYA LOG KANTOR. KATA KUNCINYA: MERCUSUAR."},
@@ -136,6 +137,35 @@ const BOARD=`<svg viewBox="0 0 340 300" role="img" aria-label="Papan detektif ka
 <g fill="#dc2626"><circle cx="170" cy="40" r="5"/><circle cx="58" cy="28" r="5"/><circle cx="284" cy="26" r="5"/><circle cx="62" cy="200" r="5"/><circle cx="278" cy="202" r="5"/></g>
 <g transform="translate(150 222)" fill="none" stroke="#111827" stroke-width="7"><circle cx="22" cy="22" r="20" fill="#bae6fd88"/><path d="M36 36l22 24"/></g>
 <rect class="scan" width="340" height="14" fill="#22d3ee" opacity=".22"/></svg>`;
+const CAT=`<svg viewBox="0 0 320 250" role="img" aria-label="Foto kucing oranye tidur di atas keyboard">
+<rect width="320" height="250" fill="#fff"/><rect x="10" y="10" width="300" height="192" fill="#3b4a6b"/>
+<rect x="10" y="140" width="300" height="62" fill="#8b5e3c"/>
+<rect x="45" y="138" width="230" height="52" rx="8" fill="#1f2937"/>
+<g fill="#6b7280">${[0,1,2].map(r=>Array.from({length:13},(_,c)=>`<rect x="${53+c*16.5+r*3}" y="${146+r*14}" width="12" height="9" rx="2"/>`).join("")).join("")}</g>
+<path d="M232 135Q285 130 272 165Q264 182 238 170" fill="none" stroke="#ea580c" stroke-width="15" stroke-linecap="round"/>
+<ellipse cx="175" cy="122" rx="80" ry="43" fill="#f97316"/>
+<path d="M170 82q8 16 0 28M195 83q8 16 0 30M220 92q6 13 0 24" stroke="#c2410c" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M68 100L66 58L98 80ZM112 78L140 58L138 102Z" fill="#f97316"/><path d="M73 90L72 70L88 82ZM118 80L133 70L132 92Z" fill="#fda4af"/>
+<circle cx="103" cy="118" r="39" fill="#fb923c"/><ellipse cx="103" cy="134" rx="21" ry="14" fill="#ffedd5"/>
+<path d="M80 114q8 7 16 0M112 114q8 7 16 0M98 133q5 6 10 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M98 126h10l-5 6z" fill="#be123c"/>
+<path d="M78 130L48 126M78 137L50 144M128 130L158 126M128 137L156 144" stroke="#fff" stroke-width="1.5"/>
+<text x="232" y="55" font-size="20" font-weight="700" fill="#fff">z z Z</text>
+<text x="160" y="222" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#111827">"Nala selalu menunggu</text>
+<text x="160" y="241" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#111827">sampai aku pulang."</text></svg>`;
+function calendar(){
+  const ev={3:["Laporan bulanan","#2563eb"],10:["Deadline audit server","#d97706"],14:["Setahun Nala! Hari aku menemukannya di halte","#dc2626"],20:["Deadline rilis aplikasi","#7c3aed"],27:["Bayar kos","#059669"]};
+  const first=new Date(2045,2,1).getDay();
+  let g=["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map((d,i)=>`<text x="${24+i*45}" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">${d}</text>`).join("");
+  for(let d=1;d<=31;d++){const k=first+d-1,x=24+(k%7)*45,y=90+Math.floor(k/7)*36;
+    g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" fill="#111827">${d}</text>`;
+    if(ev[d])g+=d===14?`<ellipse cx="${x}" cy="${y-5}" rx="19" ry="16" fill="none" stroke="#dc2626" stroke-width="3" transform="rotate(-8 ${x} ${y-5})"/>`:`<circle cx="${x}" cy="${y+7}" r="3.5" fill="${ev[d][1]}"/>`}
+  const list=Object.entries(ev).map(([d,[t,c]])=>`<div style="color:${c};font-weight:700;font-size:13px">${d} Mar • ${t}</div>`).join("");
+  return `<svg viewBox="0 0 320 280" role="img" aria-label="Kalender Maret 2045, tanggal 14 dilingkari"><rect width="320" height="280" rx="8" fill="#fff"/><rect width="320" height="40" fill="#b91c1c"/><text x="160" y="27" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">MARET 2045</text>${g}</svg>${list}<div style="font-size:13px;margin-top:8px">Catatan lain: 02 Jan ulang tahun Adrian • 21 Jun servis motor</div>`;
+}
+function letters(){
+  const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  return '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center;font-family:monospace">'+[...A].map((c,i)=>`<div style="border:1px solid #92794f;border-radius:4px;background:#fff"><div style="font-weight:800">${c}</div><div style="border-top:1px solid #92794f;color:#b91c1c;font-weight:800">${A[(i+23)%26]}</div></div>`).join("")+'</div><div style="font-size:13px;margin-top:8px">Atas = sandi, bawah (merah) = asli</div>';
+}
 const KEY="lastlogin-v1",app=document.getElementById("app");
 let S=null,tick,typer,ac,muted=false;
 try{muted=localStorage.getItem("lastlogin-mute")==="1"}catch(e){}
@@ -201,9 +231,12 @@ function chapter(){
   if(n===2){const g=add(el("div",null,"people"));[["raka","RAKA","Kepala Keamanan"],["sinta","SINTA","Analis Data"],["bima","BIMA","Manajer Proyek"]].forEach(([k,a,b])=>{const d=el("div",null,"person");d.innerHTML=pic(k,a)+"<b>"+a+"</b><br>"+b;g.append(d)})}
   add(el("p","Ketuk bukti untuk membukanya","mut"));
   const tiles=add(el("div",null,"tiles")),win=add(el("div",null,"win"));win.hidden=true;
-  c.f.forEach(([name,body])=>{const ic=/foto/.test(name)?"🖼️":/kalender/.test(name)?"📅":/sampah/.test(name)?"🗑️":/enc/.test(name)?"🔒":/log/.test(name)?"📟":/chat/.test(name)?"💬":/csv/.test(name)?"💳":"📄";
+  c.f.forEach(([name,body])=>{const ic=/foto/.test(name)?"🖼️":/kalender/.test(name)?"🗓️":/tabel/.test(name)?"🔡":/sampah/.test(name)?"🗑️":/enc/.test(name)?"🔒":/log/.test(name)?"📟":/chat/.test(name)?"💬":/csv/.test(name)?"💳":"📄";
     const t=el("button",null,"tile");t.type="button";t.append(el("b",ic),name);
-    t.onclick=()=>{[...tiles.children].forEach(x=>x.classList.toggle("on",x===t));win.hidden=false;win.textContent="";win.append(el("b",ic+" "+name),el("pre",body))};tiles.append(t)});
+    t.onclick=()=>{[...tiles.children].forEach(x=>x.classList.toggle("on",x===t));win.hidden=false;win.textContent="";win.append(el("b",ic+" "+name));
+      const art=name==="foto_meja.jpg"?CAT:name==="kalender.ics"?calendar():name==="tabel_huruf.png"?letters():"";
+      if(name==="tabel_huruf.png")win.append(el("pre",body));
+      if(art){const d=el("div");d.style.marginTop="8px";d.innerHTML=art;win.append(d)}else win.append(el("pre",body))};tiles.append(t)});
   const i=el("input");i.placeholder=c.q;i.setAttribute("aria-label",c.q);i.autocomplete="off";
   const msg=el("div",null,"msg");
   const check=()=>{
