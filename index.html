@@ -2,305 +2,48 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last Login</title>
-<meta name="claude:search" content="The Last Login adalah game escape room digital berbahasa Indonesia untuk satu pemain. Pemain menyelidiki komputer seorang programmer fiktif yang hilang lewat lima chapter teka-teki, dengan hint, timer, skor, dan ending. Tampilan gelap bergaya misteri teknologi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Adrian menghilang. Pecahkan 5 teka-teki dan temukan login terakhirnya.">
+<meta name="description" content="Adrian menghilang. Pecahkan 5 chapter teka-teki dan temukan login terakhirnya.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Last Login — Bisakah kamu memecahkan kasusnya?">
-<meta property="og:description" content="Adrian menghilang. Pecahkan 5 teka-teki dan temukan login terakhirnya.">
+<meta property="og:description" content="Adrian menghilang. Temukan login terakhirnya.">
 <meta property="og:url" content="https://thelastlogin-five.vercel.app">
-<meta property="og:image" content="https://thelastlogin-five.vercel.app/og.png">
+<meta property="og:image" content="https://thelastlogin-five.vercel.app/assets/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root{--navy:#101B35;--blue:#2563EB;--cyan:#22D3EE;--bg:#0F172A;--ok:#10B981;--warn:#F59E0B;--tx:#E2E8F0;--mut:#94A3B8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,Roboto,system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:2.2rem;letter-spacing:.08em;margin:24px 0 4px}
-h2{font-size:1.3rem;margin:8px 0}
-.mut{color:var(--mut);font-size:.9rem}.cy{color:var(--cyan)}
-.card{background:var(--navy);border:1px solid #24355f;border-radius:12px;padding:14px;margin:12px 0}
-button,input{font:inherit;border-radius:10px;min-height:46px;padding:10px 14px}
-button{background:var(--blue);color:#fff;border:0;cursor:pointer;width:100%;margin-top:8px;font-weight:600}
-button.sec{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
-input{width:100%;background:#0b1224;color:var(--tx);border:1px solid #334a7d}
-details{background:var(--navy);border:1px solid #24355f;border-radius:10px;margin:8px 0;padding:0 14px}
-summary{cursor:pointer;padding:12px 0;font-weight:600}
-pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,Consolas,monospace;margin:0 0 14px;overflow-wrap:anywhere}
-.bar{display:flex;justify-content:space-between;gap:8px;font:14px ui-monospace,monospace;color:var(--cyan)}
-.msg{min-height:24px;margin-top:8px;font-weight:600}
-.hint{border-left:3px solid var(--warn);padding-left:10px;margin:8px 0}
-svg{display:block;max-width:100%;height:auto}
-body{background:radial-gradient(circle at 50% -10%,#1d3163,var(--bg) 60%) fixed}
-h1{text-align:center;text-shadow:2px 0 #f43f5e,-2px 0 var(--cyan);animation:gl 3s infinite}
-@keyframes gl{0%,92%,100%{transform:none}94%{transform:translateX(3px) skewX(8deg)}96%{transform:translateX(-3px)}}
-.board{border:6px solid #5b4330;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px #0008}
-.scan{animation:scan 4s linear infinite}@keyframes scan{from{transform:translateY(-20px)}to{transform:translateY(330px)}}
-.blink{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:.2}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.tile{background:var(--navy);border:1px solid #334a7d;margin:0;padding:10px 4px;font-size:12px;overflow-wrap:anywhere}
-.tile b{display:block;font-size:30px}.tile.on{border-color:var(--cyan);box-shadow:0 0 12px #22d3ee88}
-.win{background:#f3ead2;color:#1f2937;border-radius:6px;padding:14px;margin:10px 0;box-shadow:0 6px 16px #0007}
-.win pre{margin:8px 0 0}
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.person{background:#f3ead2;color:#1f2937;padding:6px;text-align:center;font-size:12px;border-radius:4px;transform:rotate(-2deg)}
-.person:nth-child(2){transform:rotate(2deg)}
-.map{display:flex;justify-content:space-between;margin:12px 0}
-.map span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid #334a7d;background:var(--navy)}
-.map .ok{background:var(--ok);border-color:var(--ok)}.map .now{border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
-.shake{animation:sh .35s 2}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.stamp{display:block;width:max-content;margin:24px auto;border:5px solid var(--ok);color:var(--ok);font-size:1.8rem;font-weight:800;padding:6px 18px;border-radius:8px;transform:rotate(-8deg);animation:st .5s ease-out}
-@keyframes st{from{transform:scale(3) rotate(10deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-#mute{position:fixed;right:10px;bottom:10px;width:46px;margin:0;background:var(--navy);border:1px solid #334a7d;border-radius:50%;z-index:9}
-a.btn{display:block;text-align:center;background:var(--ok);color:#04261b;font-weight:700;text-decoration:none;border-radius:10px;padding:11px;margin-top:8px}
-.term{min-height:190px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--cyan);background:#050a16}
-</style>
+<link rel="icon" href="assets/icons/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
-<body>
-<main id="app" aria-live="polite"></main>
-<button id="mute" type="button" aria-label="Suara"></button>
+<body data-page="landing">
+<main>
+<p class="accent">● KASUS #2045 — BELUM TERPECAHKAN</p>
+<h1>THE LAST LOGIN</h1>
+<p class="accent">Find the Truth. Crack the Code. Escape the System.</p>
+<div class="board"><img src="assets/images/board.svg" alt="Papan detektif kasus hilangnya Adrian"></div>
+<p class="card">Tahun 2045. Adrian, programmer senior Nexora Digital, menghilang. Yang tersisa hanya pesan terenkripsi, file tersembunyi, dan catatan login yang mencurigakan.</p>
+<a id="continue" class="btn" hidden></a>
+<button id="start" type="button">🔍 Start Investigation</button>
+<form id="register" class="card" hidden>
+  <label for="nickname">Nickname investigator</label>
+  <input id="nickname" maxlength="20" autocomplete="off">
+  <p class="muted">Aturan: 5 chapter berurutan, percobaan jawaban bebas, maksimal 3 hint per permainan. Tanpa email dan password.</p>
+  <button type="submit">Mulai penyelidikan</button>
+</form>
+<details class="card">
+  <summary>Cara bermain</summary>
+  <p>Buka file bukti, hubungkan petunjuknya, lalu ketik jawaban. Chapter berikutnya terbuka setelah chapter sebelumnya selesai.</p>
+  <p>Skor: 100, 150, 200, 250, 300 per chapter. Hint -25. Bonus waktu +100 jika selesai dalam 15 menit, turun bertahap sampai 0 di menit ke-30. Jawaban salah tidak mengurangi skor. Estimasi 15–30 menit.</p>
+</details>
+<a class="btn secondary" href="leaderboard.html">🏅 Leaderboard</a>
+</main>
+<noscript>Game ini membutuhkan JavaScript.</noscript>
+<script src="js/storage.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/main.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<noscript>Game ini membutuhkan JavaScript.</noscript>
-<script>
-const CH=[
-{t:"THE FIRST TRACE",lv:"Easy",pts:100,
- s:"Kamu berhasil menyalakan komputer Adrian. Satu folder bernama PRIBADI terkunci. Buka semua file di desktop.",
- f:[["catatan.txt","Aku sering lupa password, jadi kubuat pola:\nNAMA yang selalu menungguku di rumah,\ndisambung TANGGAL dan BULAN kami pertama bertemu (4 angka).\n\nJangan pakai tanggal lahirku. Terlalu gampang ditebak."],
-    ["foto_meja.jpg","[Foto: seekor kucing oranye tidur di atas keyboard]\nKeterangan: \"Nala. Selalu menunggu sampai aku pulang.\""],
-    ["kalender.ics","02 Jan  Ulang tahun Adrian\n14 Mar  Setahun Nala! Hari aku menemukannya di halte.\n21 Jun  Servis motor"],
-    ["sampah/struk.txt","Toko Hewan Ceria\nMakanan kucing 2 kg\nTanggal: 05/02/2045"]],
- q:"Password folder PRIBADI",a:["NALA1403"],
- h:["Perhatikan file yang bercerita soal sesuatu di rumah Adrian.","Nama ada di foto. Tanggal pertemuan ada di kalender, bukan di struk.","Gabungkan nama kucing dengan 14 Maret dalam format DDMM, tanpa spasi."],
- r:"Folder terbuka. Di dalamnya ada satu pesan yang belum terkirim."},
-{t:"ENCRYPTED MESSAGE",lv:"Easy–Medium",pts:150,
- s:"Pesan itu teracak. Adrian jelas tidak mau sembarang orang membacanya.",
- f:[["pesan_tertunda.enc","MDQJDQ SHUFDBD ORJ NDQWRU.\nNDWD NXQFLQBD: PHUFXVXDU."],
-    ["buku_favorit.txt","Catatan baca: Julius Caesar menyamarkan suratnya dengan menggeser huruf.\nAku suka caranya. Angka keberuntunganku sama dengan jumlah huruf pada kata \"log\"."],
-    ["coretan.txt","Untuk membaca: MUNDUR.\nContoh: D menjadi A, E menjadi B."],
-    ["tabel_huruf.png","Cari huruf SANDI (atas), lalu baca huruf ASLI (bawah)."]],
- q:"Kata kuncinya (satu kata)",a:["MERCUSUAR"],
- h:["Ini sandi geser huruf (Caesar Cipher).","Geser setiap huruf 3 posisi ke belakang dalam alfabet.","Fokus ke kata terakhir: P→M, H→E, U→R, lalu lanjutkan."],
- r:"Pesan terbaca: JANGAN PERCAYA LOG KANTOR. KATA KUNCINYA: MERCUSUAR."},
-{t:"THE SUSPECT",lv:"Medium",pts:200,
- s:"Log resmi menyatakan akun Adrian login terakhir pukul 23.47 pada 12 Maret 2045 dari komputer kantor, lalu menghapus banyak file. Tiga orang punya akses. Siapa yang berbohong?",
- f:[["pernyataan.txt","RAKA (Kepala Keamanan):\n\"Saya pulang sebelum jam 8 malam dan tidak kembali.\"\n\nSINTA (Analis Data):\n\"Saya lembur, pulang sekitar jam 10. Adrian sudah pergi duluan.\"\n\nBIMA (Manajer Proyek):\n\"Saya di Bandung seharian. Memang, paginya saya dan Adrian bertengkar lewat telepon.\""],
-    ["gerbang_12maret.log","07.58  RAKA    MASUK\n08.02  ADRIAN  MASUK\n08.15  SINTA   MASUK\n19.55  RAKA    KELUAR\n21.10  ADRIAN  KELUAR\n21.58  SINTA   KELUAR\n23.31  KARTU#001  MASUK\n00.06  KARTU#001  KELUAR"],
-    ["daftar_kartu.csv","KARTU#001, Raka\nKARTU#014, Adrian\nKARTU#022, Sinta\nKARTU#030, Bima"],
-    ["chat_bima.txt","23.40  Bima: (mengirim foto dari Jalan Braga, Bandung) \"Adrian, soal tadi pagi, maaf ya.\"\nPesan tidak dibaca."]],
- q:"Nama orang yang berbohong",a:["RAKA"],
- h:["Bertengkar belum tentu bersalah. Cocokkan setiap ucapan dengan bukti.","Ada kartu tanpa nama di log gerbang. Cari pemiliknya.","Cek siapa pemilik KARTU#001 dan bandingkan dengan pernyataannya."],
- r:"Raka kembali ke kantor pukul 23.31. Saat login 23.47 terjadi, Adrian sudah lama pergi."},
-{t:"HIDDEN TRUTH",lv:"Medium–Hard",pts:250,
- s:"Kata MERCUSUAR membuka folder tersembunyi. Adrian menyimpan salinan bukti di satu server. Temukan server dan foldernya.",
- f:[["surat_untukku.txt","Mercusuarku adalah server yang menurut mereka sudah mati,\ntetapi masih memancarkan cahaya.\nDi sana, buka folder bertanggal hari Nala datang."],
-    ["inventaris.txt","NX-01  \"Kebun\"    data karyawan\nNX-02  \"Dermaga\"  email\nNX-04  \"Pelita\"   arsip lama\nNX-07  \"Karang\"   cadangan\nNX-09  \"Mercu\"    ruang pamer"],
-    ["memo_1maret.txt","Dari: Keamanan\nMulai 1 Maret, NX-04 dan NX-07 DIMATIKAN PERMANEN.\nNX-09 tetap menyala untuk pengunjung."],
-    ["trafik_13maret.log","NX-01  aktif   keluar 2 GB\nNX-02  aktif   keluar 1 GB\nNX-04  mati    keluar 0 GB\nNX-07  aktif   keluar 40 GB\nNX-09  aktif   keluar 0 GB"],
-    ["isi_server.txt","Format jawaban: SERVER/FOLDER\nContoh: NX-00/0101\nNama folder memakai format tanggal-bulan."]],
- q:"Server/folder",a:["NX071403","NX71403"],
- h:["Jangan tertipu nama server. Baca arti \"sudah mati\" di surat.","Bandingkan memo 1 Maret dengan log trafik 13 Maret.","Server yang katanya mati tapi aktif, lalu tanggal Nala dari chapter 1."],
- r:"Folder ditemukan: PROYEK_CERMIN. Untuk membukanya, terminal meminta kode administrator."},
-{t:"THE LAST LOGIN",lv:"Hard",pts:300,
- s:"Terminal terakhir. Kode administrator tersusun dari semua yang sudah kamu temukan.",
- f:[["terminal_readme.txt","Susun tanpa spasi:\n1. Yang menunggu di rumah.\n2. Kata yang kusembunyikan dalam pesan.\n3. Nomor server yang menolak mati (2 angka).\n4. Nama sang pendusta."]],
- q:"Kode administrator",a:["NALAMERCUSUAR07RAKA"],
- h:["Setiap baris diambil dari satu chapter, berurutan dari chapter 1.","Nama kucing, kata dari pesan acak, angka pada nama server, lalu pelaku.","Polanya: NAMAKUCING + MERCUSUAR + 07 + NAMAPELAKU."],
- r:"AKSES DITERIMA."}
-];
-const END=`Halo. Kalau kamu membaca ini, kamu tidak percaya begitu saja pada apa yang kamu lihat. Bagus.
-
-Aku tidak diculik. Aku pergi sendiri pukul 21.10, membawa Nala.
-
-PROYEK CERMIN adalah program rahasia Nexora untuk menyalin data pribadi jutaan pengguna dan menjualnya. Raka yang menjalankannya. Ia tahu aku sudah menemukannya.
-
-Pukul 23.31 ia kembali, masuk memakai akunku pukul 23.47, dan menghapus bukti supaya terlihat akulah pelakunya. Login terakhir di catatan kantor itu BUKAN milikku.
-
-Login terakhirku yang asli ada di sini, di NX-07, server yang katanya sudah mati. Trafik 40 GB yang kamu lihat adalah salinan bukti yang kukirim otomatis ke tempat aman.
-
-Sekarang salinannya juga ada padamu. Teruskan ke pihak berwenang. Aku akan pulang setelah kebenaran menyala.
-
-— Adrian`;
-// karakter digambar dengan SVG
-const face=(skin,hair,shirt,o={})=>`<rect width="100" height="100" fill="${o.bg||'#cbd5e1'}"/><path d="M14 100Q16 68 50 68T86 100Z" fill="${shirt}"/><rect x="43" y="58" width="14" height="14" fill="${skin}"/><ellipse cx="50" cy="42" rx="20" ry="23" fill="${skin}"/>${o.long?`<path d="M28 68Q18 12 50 13T72 68L65 66Q70 34 58 28Q45 38 32 36Q31 50 35 66Z" fill="${hair}"/>`:`<path d="M29 40Q25 13 52 15T71 40Q64 27 54 27Q42 34 31 31Z" fill="${hair}"/>`}<circle cx="42" cy="43" r="2.3" fill="#111"/><circle cx="58" cy="43" r="2.3" fill="#111"/>${o.glasses?'<g fill="none" stroke="#111" stroke-width="2"><circle cx="42" cy="43" r="7"/><circle cx="58" cy="43" r="7"/><path d="M49 43h2"/></g>':''}<path d="M43 54q7 4 14 0" stroke="#7c2d12" stroke-width="2" fill="none"/>`;
-const WHO={adrian:face("#e8b58c","#1f2937","#2563EB",{glasses:1}),raka:face("#c98e66","#111827","#374151"),sinta:face("#efc3a0","#3b2314","#7c3aed",{long:1}),bima:face("#d9a178","#4b2e1a","#b45309",{glasses:1})};
-const pic=(k,label)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${label}">${WHO[k]}</svg>`;
-const BOARD=`<svg viewBox="0 0 340 300" role="img" aria-label="Papan detektif kasus hilangnya Adrian">
-<rect width="340" height="300" fill="#8b6844"/>
-<path d="M170 110L58 62M170 110L284 58M170 110L62 232M170 110L278 232" stroke="#dc2626" stroke-width="2.5"/>
-<g transform="translate(112 34) rotate(-2 58 90)"><rect width="116" height="170" fill="#f3ead2"/><text x="58" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="#b91c1c">HILANG</text><svg x="10" y="32" width="96" height="96" viewBox="0 0 100 100">${WHO.adrian}</svg><text x="58" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#111">ADRIAN</text><text x="58" y="161" text-anchor="middle" font-size="9" fill="#374151">Programmer, Nexora</text></g>
-<g transform="translate(16 22) rotate(-7 42 40)"><rect width="84" height="80" fill="#fef08a"/><text x="42" y="34" text-anchor="middle" font-size="12" fill="#111">Login terakhir</text><text x="42" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#111">23:47</text></g>
-<g transform="translate(244 20) rotate(6 40 40)"><rect width="78" height="84" fill="#fff"/><text x="39" y="56" text-anchor="middle" font-size="46">🐈</text><text x="39" y="76" text-anchor="middle" font-size="10" fill="#111">Saksi?</text></g>
-<g transform="translate(18 194) rotate(4 45 40)"><rect width="92" height="78" fill="#e2e8f0"/><text x="46" y="32" text-anchor="middle" font-family="monospace" font-size="11" fill="#111">MDQJDQ</text><text x="46" y="50" text-anchor="middle" font-family="monospace" font-size="11" fill="#111">SHUFDBD</text><text x="46" y="70" text-anchor="middle" font-size="14">🔐</text></g>
-<g transform="translate(234 196) rotate(-5 45 40)"><rect width="90" height="76" fill="#f3ead2"/><text x="45" y="42" text-anchor="middle" font-size="36" font-weight="800" fill="#b91c1c">?</text><text x="45" y="64" text-anchor="middle" font-size="10" fill="#111">Siapa pelakunya</text></g>
-<g fill="#dc2626"><circle cx="170" cy="40" r="5"/><circle cx="58" cy="28" r="5"/><circle cx="284" cy="26" r="5"/><circle cx="62" cy="200" r="5"/><circle cx="278" cy="202" r="5"/></g>
-<g transform="translate(150 222)" fill="none" stroke="#111827" stroke-width="7"><circle cx="22" cy="22" r="20" fill="#bae6fd88"/><path d="M36 36l22 24"/></g>
-<rect class="scan" width="340" height="14" fill="#22d3ee" opacity=".22"/></svg>`;
-const CAT=`<svg viewBox="0 0 320 250" role="img" aria-label="Foto kucing oranye tidur di atas keyboard">
-<rect width="320" height="250" fill="#fff"/><rect x="10" y="10" width="300" height="192" fill="#3b4a6b"/>
-<rect x="10" y="140" width="300" height="62" fill="#8b5e3c"/>
-<rect x="45" y="138" width="230" height="52" rx="8" fill="#1f2937"/>
-<g fill="#6b7280">${[0,1,2].map(r=>Array.from({length:13},(_,c)=>`<rect x="${53+c*16.5+r*3}" y="${146+r*14}" width="12" height="9" rx="2"/>`).join("")).join("")}</g>
-<path d="M232 135Q285 130 272 165Q264 182 238 170" fill="none" stroke="#ea580c" stroke-width="15" stroke-linecap="round"/>
-<ellipse cx="175" cy="122" rx="80" ry="43" fill="#f97316"/>
-<path d="M170 82q8 16 0 28M195 83q8 16 0 30M220 92q6 13 0 24" stroke="#c2410c" stroke-width="7" fill="none" stroke-linecap="round"/>
-<path d="M68 100L66 58L98 80ZM112 78L140 58L138 102Z" fill="#f97316"/><path d="M73 90L72 70L88 82ZM118 80L133 70L132 92Z" fill="#fda4af"/>
-<circle cx="103" cy="118" r="39" fill="#fb923c"/><ellipse cx="103" cy="134" rx="21" ry="14" fill="#ffedd5"/>
-<path d="M80 114q8 7 16 0M112 114q8 7 16 0M98 133q5 6 10 0" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M98 126h10l-5 6z" fill="#be123c"/>
-<path d="M78 130L48 126M78 137L50 144M128 130L158 126M128 137L156 144" stroke="#fff" stroke-width="1.5"/>
-<text x="232" y="55" font-size="20" font-weight="700" fill="#fff">z z Z</text>
-<text x="160" y="222" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#111827">"Nala selalu menunggu</text>
-<text x="160" y="241" text-anchor="middle" font-size="14" font-style="italic" font-weight="700" fill="#111827">sampai aku pulang."</text></svg>`;
-function calendar(){
-  const ev={3:["Laporan bulanan","#2563eb"],10:["Deadline audit server","#d97706"],14:["Setahun Nala! Hari aku menemukannya di halte","#dc2626"],20:["Deadline rilis aplikasi","#7c3aed"],27:["Bayar kos","#059669"]};
-  const first=new Date(2045,2,1).getDay();
-  let g=["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map((d,i)=>`<text x="${24+i*45}" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">${d}</text>`).join("");
-  for(let d=1;d<=31;d++){const k=first+d-1,x=24+(k%7)*45,y=90+Math.floor(k/7)*36;
-    g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" fill="#111827">${d}</text>`;
-    if(ev[d])g+=d===14?`<ellipse cx="${x}" cy="${y-5}" rx="19" ry="16" fill="none" stroke="#dc2626" stroke-width="3" transform="rotate(-8 ${x} ${y-5})"/>`:`<circle cx="${x}" cy="${y+7}" r="3.5" fill="${ev[d][1]}"/>`}
-  const list=Object.entries(ev).map(([d,[t,c]])=>`<div style="color:${c};font-weight:700;font-size:13px">${d} Mar • ${t}</div>`).join("");
-  return `<svg viewBox="0 0 320 280" role="img" aria-label="Kalender Maret 2045, tanggal 14 dilingkari"><rect width="320" height="280" rx="8" fill="#fff"/><rect width="320" height="40" fill="#b91c1c"/><text x="160" y="27" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">MARET 2045</text>${g}</svg>${list}<div style="font-size:13px;margin-top:8px">Catatan lain: 02 Jan ulang tahun Adrian • 21 Jun servis motor</div>`;
-}
-function letters(){
-  const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  return '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px;text-align:center;font-family:monospace">'+[...A].map((c,i)=>`<div style="border:1px solid #92794f;border-radius:4px;background:#fff"><div style="font-weight:800">${c}</div><div style="border-top:1px solid #92794f;color:#b91c1c;font-weight:800">${A[(i+23)%26]}</div></div>`).join("")+'</div><div style="font-size:13px;margin-top:8px">Atas = sandi, bawah (merah) = asli</div>';
-}
-const KEY="lastlogin-v1",app=document.getElementById("app");
-let S=null,tick,typer,ac,muted=false;
-try{muted=localStorage.getItem("lastlogin-mute")==="1"}catch(e){}
-function sfx(notes,type="square",len=.09){
-  if(muted)return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
-    notes.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*len;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)})}catch(e){}
-}
-const mb=document.getElementById("mute"),mi=()=>mb.textContent=muted?"🔇":"🔊";mi();
-mb.onclick=()=>{muted=!muted;mi();try{localStorage.setItem("lastlogin-mute",muted?"1":"0")}catch(e){}sfx([660])};
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const add=(...n)=>{app.append(...n);return n[0]};
-const btn=(t,fn,cls)=>{const b=el("button",t,cls);b.type="button";b.onclick=()=>{sfx([520],"sine",.05);fn()};return b};
-const clear=()=>{clearInterval(tick);clearInterval(typer);app.textContent="";scrollTo(0,0)};
-const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
-const hintsUsed=()=>S.hints.reduce((a,b)=>a+b,0);
-function score(){
-  const base=CH.slice(0,S.done).reduce((a,c)=>a+c.pts,0);
-  const min=((S.end||Date.now())-S.start)/60000;
-  const bonus=S.done===5?Math.round(100*Math.min(1,Math.max(0,(30-min)/15))):0;
-  return{base,bonus,penalty:25*hintsUsed(),total:Math.max(0,base+bonus-25*hintsUsed())};
-}
-function home(){
-  clear();
-  add(el("div","● KASUS #2045 — STATUS: BELUM TERPECAHKAN","cy blink"),el("h1","THE LAST LOGIN"));
-  add(el("div",null,"board")).innerHTML=BOARD;
-  add(el("div","Adrian, programmer senior, menghilang. Pesannya hanya satu: \"Jangan percaya yang kamu lihat. Temukan login terakhirku.\"","card"));
-  add(el("div","CARA MAIN: buka file bukti, pecahkan teka-teki, ketik jawaban. 5 chapter, sekitar 15–30 menit.\n\nSkor: 100, 150, 200, 250, 300 per chapter. Hint -25 (maks. 3 per chapter). Salah jawab tidak mengurangi skor. Bonus waktu: +100 jika selesai dalam 15 menit, berkurang bertahap sampai 0 di menit ke-30.","card")).style.whiteSpace="pre-line";
-  if(S){add(btn(S.done===5?"Lihat hasil":"Lanjutkan ("+S.name+")",()=>S.done===5?result():chapter()),btn("Mulai dari awal",()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}home()},"sec"));return}
-  const i=el("input");i.placeholder="Nickname investigator";i.maxLength=20;i.setAttribute("aria-label","Nickname");
-  const go=()=>{sfx([440,660],"sine");intro(i.value.trim()||"Investigator")};
-  i.onkeydown=e=>{if(e.key==="Enter")go()};
-  add(i,btn("🔍 Start Investigation",go));app.insertBefore(i,app.children[3]);app.insertBefore(app.lastChild,i.nextSibling);
-}
-function intro(name){
-  const lines=[
-   "> 12 MARET 2045, 23:47\n> NEXORA DIGITAL\n\nAkun programmer senior ADRIAN login untuk terakhir kalinya.\n\nPuluhan file terhapus.",
-   "Keesokan paginya, mejanya kosong.\n\nPolisi belum menemukan apa pun. Kantor bilang: Adrian menghapus data lalu kabur.",
-   "Sebuah pesan masuk ke perangkatmu:\n\n\"Kalau kamu membaca ini, seseorang sudah menghapus kebenaran. Jangan percaya yang kamu lihat.\"",
-   "Investigator "+name+",\nkomputer Adrian sekarang ada di tanganmu.\n\nWaktu mulai berjalan saat kamu masuk."];
-  let n=0;
-  const start=()=>{S={name,start:Date.now(),end:0,done:0,hints:[0,0,0,0,0]};save();chapter()};
-  const show=()=>{
-    clear();add(el("div","BRIEFING "+(n+1)+"/"+lines.length,"cy"));
-    const box=add(el("div",null,"card term")),t=lines[n];let k=0;
-    box.onclick=()=>{clearInterval(typer);box.textContent=t};
-    typer=setInterval(()=>{k+=2;box.textContent=t.slice(0,k);if(k%8===0)sfx([1200],"square",.015);if(k>=t.length)clearInterval(typer)},40);
-    add(btn(n<lines.length-1?"Lanjut ▶":"🖥️ Masuk ke komputer Adrian",()=>{if(++n<lines.length)show();else start()}));
-    if(n<lines.length-1)add(btn("Lewati intro",start,"sec"));
-  };
-  show();
-}
-function chapter(){
-  clear();
-  const n=S.done,c=CH[n];
-  const bar=add(el("div",null,"bar")),time=el("span");
-  bar.append(el("span","CHAPTER "+(n+1)+"/5 • "+c.lv),time);
-  const upd=()=>time.textContent="⏱ "+fmt(Date.now()-S.start);upd();tick=setInterval(upd,1000);
-  const map=add(el("div",null,"map"));["🖥️","🔐","🕵️","🗂️","💻"].forEach((x,k)=>map.append(el("span",k<n?"✓":x,k<n?"ok":k===n?"now":"")));
-  add(el("h2",c.t),el("p",c.s));
-  if(n===2){const g=add(el("div",null,"people"));[["raka","RAKA","Kepala Keamanan"],["sinta","SINTA","Analis Data"],["bima","BIMA","Manajer Proyek"]].forEach(([k,a,b])=>{const d=el("div",null,"person");d.innerHTML=pic(k,a)+"<b>"+a+"</b><br>"+b;g.append(d)})}
-  add(el("p","Ketuk bukti untuk membukanya","mut"));
-  const tiles=add(el("div",null,"tiles")),win=add(el("div",null,"win"));win.hidden=true;
-  c.f.forEach(([name,body])=>{const ic=/foto/.test(name)?"🖼️":/kalender/.test(name)?"🗓️":/tabel/.test(name)?"🔡":/sampah/.test(name)?"🗑️":/enc/.test(name)?"🔒":/log/.test(name)?"📟":/chat/.test(name)?"💬":/csv/.test(name)?"💳":"📄";
-    const t=el("button",null,"tile");t.type="button";t.append(el("b",ic),name);
-    t.onclick=()=>{[...tiles.children].forEach(x=>x.classList.toggle("on",x===t));win.hidden=false;win.textContent="";win.append(el("b",ic+" "+name));
-      const art=name==="foto_meja.jpg"?CAT:name==="kalender.ics"?calendar():name==="tabel_huruf.png"?letters():"";
-      if(name==="tabel_huruf.png")win.append(el("pre",body));
-      if(art){const d=el("div");d.style.marginTop="8px";d.innerHTML=art;win.append(d)}else win.append(el("pre",body))};tiles.append(t)});
-  const i=el("input");i.placeholder=c.q;i.setAttribute("aria-label",c.q);i.autocomplete="off";
-  const msg=el("div",null,"msg");
-  const check=()=>{
-    const v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
-    if(!c.a.includes(v)){msg.textContent=v?"✖ Akses ditolak. Periksa lagi buktinya.":"Ketik jawaban dulu.";msg.style.color="var(--warn)";sfx([180,120],"sawtooth",.15);i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");return}
-    S.done++;if(S.done===5)S.end=Date.now();save();sfx([523,659,784,1047],"triangle",.12);solved(n);
-  };
-  i.onkeydown=e=>{if(e.key==="Enter")check()};
-  add(el("p",c.q,"mut"),i,btn("Kirim jawaban",check),msg);
-  const box=el("div"),hb=btn("",()=>{if(S.hints[n]<3){S.hints[n]++;save();hints()}},"sec");
-  const hints=()=>{box.textContent="";c.h.slice(0,S.hints[n]).forEach((h,k)=>box.append(el("div","Hint "+(k+1)+": "+h,"hint")));hb.textContent=S.hints[n]<3?"Minta hint (-25) • sisa "+(3-S.hints[n]):"Hint habis";hb.disabled=S.hints[n]>=3};
-  hints();add(hb,box,btn("Menu utama",home,"sec"));
-}
-function solved(n){
-  clear();
-  add(el("div",n<4?"TERPECAHKAN":"AKSES DITERIMA","stamp"),el("h2","Chapter "+(n+1)+" selesai"),el("div",CH[n].r,"card"));
-  add(btn(n<4?"Lanjut ke Chapter "+(n+2):"Buka file terakhir",()=>n<4?chapter():ending()));
-}
-function ending(){
-  clear();
-  add(el("h2","Pesan terakhir Adrian"));
-  const a=add(el("div",null,"board"));a.style.cssText="width:180px;margin:auto";a.innerHTML=pic("adrian","Adrian");
-  add(el("div",null,"card")).append(el("pre",END));
-  add(btn("Lihat hasil",result));
-}
-function shareCard(s,ms){
-  const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d");
-  const t=(str,y,size,color,w="700")=>{x.fillStyle=color;x.font=w+" "+size+"px system-ui,sans-serif";x.textAlign="center";x.fillText(str,540,y,960)};
-  x.fillStyle="#0F172A";x.fillRect(0,0,1080,1920);x.strokeStyle="#22D3EE";x.lineWidth=8;x.strokeRect(50,50,980,1820);
-  t("KASUS #2045",300,44,"#22D3EE");t("THE LAST LOGIN",410,104,"#fff","800");
-  x.save();x.translate(540,640);x.rotate(-.12);x.strokeStyle=x.fillStyle="#10B981";x.lineWidth=12;x.strokeRect(-360,-80,720,160);x.font="800 80px system-ui,sans-serif";x.textAlign="center";x.fillText("TERPECAHKAN",0,28);x.restore();
-  t("Investigator",870,44,"#94A3B8","400");t(S.name,950,76,"#fff");
-  t(String(s.total),1230,240,"#22D3EE","800");t("dari 1.100 poin",1310,48,"#94A3B8","400");
-  t("Waktu "+fmt(ms),1440,56,"#fff");t("Bisa kalahkan aku?",1630,64,"#F59E0B","800");t("thelastlogin-five.vercel.app",1730,46,"#fff","400");
-  return c;
-}
-function result(){
-  clear();
-  const s=score(),ms=S.end-S.start,h=hintsUsed();
-  add(el("div","MISI BERHASIL","cy"),el("h1",String(s.total)),el("p",S.name+" • dari 1.100 poin"));
-  add(el("div","Chapter: "+s.base+"\nBonus waktu: +"+s.bonus+"\nHint ("+h+"x): -"+s.penalty+"\nWaktu: "+fmt(ms),"card")).style.whiteSpace="pre-line";
-  const ach=["🏆 Master Detective"];
-  if(!h)ach.push("🧠 No Hint Needed");
-  if(ms<900000)ach.push("⚡ Speed Runner");
-  if(s.total===1100)ach.push("💎 Perfect Investigation");
-  add(el("div",ach.join("\n"),"card")).style.whiteSpace="pre-line";
-  const url="https://thelastlogin-five.vercel.app",text="Aku memecahkan kasus The Last Login! Skor "+s.total+"/1100, waktu "+fmt(ms)+". Bisa kalahkan aku? "+url;
-  const wa=add(el("a","📲 Bagikan ke WhatsApp","btn"));wa.href="https://wa.me/?text="+encodeURIComponent(text);wa.target="_blank";wa.rel="noopener";
-  const cp=add(btn("Salin teks skor",()=>{(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>cp.textContent="✓ Tersalin").catch(()=>add(el("div",text,"card")))},"sec"));
-  const card=shareCard(s,ms);let file=null;
-  card.toBlob(b=>{if(b)file=new File([b],"skor-the-last-login.png",{type:"image/png"})},"image/png");
-  let shown=false;
-  const showCard=()=>{if(shown)return;shown=true;const img=el("img");img.src=card.toDataURL("image/png");img.alt="Kartu skor";img.style.cssText="width:100%;border-radius:12px;margin-top:10px";ig.after(el("p","Tekan lama gambar di bawah, simpan, lalu upload ke Story IG.","mut"),img)};
-  const ig=add(btn("📸 Bagikan ke IG Story / lainnya",()=>{
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(e=>{if(e.name!=="AbortError")showCard()});
-    else showCard();
-  }));
-  add(btn("Baca ending lagi",ending,"sec"),btn("Main lagi",()=>{S=null;try{localStorage.removeItem(KEY)}catch(e){}home()}));
-}
-window.claude?.hot?.snapshot(()=>({S}));
-const boot=d=>{if(d&&d.S)S=d.S;home()};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-</script>
 </body>
 </html>
