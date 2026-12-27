@@ -9,7 +9,7 @@ const CHAPTERS = [
       desktop: true,
       files: [
         { name: "catatan.txt", icon: "📄", text: "Aku sering lupa password, jadi kubuat pola:\nNAMA yang selalu menungguku di rumah,\ndisambung TANGGAL dan BULAN kami pertama bertemu (4 angka).\n\nJangan pakai tanggal lahirku." },
-        { name: "foto_meja.jpg", icon: "🖼️", image: "assets/images/kucing.svg", alt: "Kucing oranye tidur di keyboard. Tulisan: Nala selalu menunggu sampai aku pulang." },
+        { name: "foto_meja.jpg", icon: "🖼️", image: "kucing.svg", alt: "Kucing oranye tidur di keyboard. Tulisan: Nala selalu menunggu sampai aku pulang." },
         { name: "kalender.ics", icon: "🗓️", widget: "calendar" },
         { name: "struk.txt", icon: "🗑️", text: "Toko Hewan Ceria\nMakanan kucing 2 kg\nTanggal: 05/02/2045" }
       ],
