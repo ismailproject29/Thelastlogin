@@ -1,0 +1,25 @@
+/* Gaya dasar semua halaman */
+:root { --primary:#101B35; --secondary:#2563EB; --accent:#22D3EE; --bg:#0F172A; --success:#10B981; --warning:#F59E0B; --text:#E2E8F0; --muted:#94A3B8; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; overflow-x:hidden; min-height:100vh; background:radial-gradient(circle at 50% -10%, #1d3163, var(--bg) 60%) fixed var(--bg); color:var(--text); font:16px/1.55 Inter, Roboto, system-ui, sans-serif; }
+main { max-width:680px; margin:0 auto; padding:20px 16px 80px; }
+h1 { font-size:2.1rem; letter-spacing:.06em; margin:12px 0; }
+h2 { font-size:1.25rem; margin:6px 0; }
+img { max-width:100%; height:auto; display:block; }
+.accent { color:var(--accent); } .muted { color:var(--muted); font-size:.9rem; }
+.card { background:var(--primary); border:1px solid #24355f; border-radius:12px; padding:14px; margin:12px 0; }
+.pre { white-space:pre-line; }
+button, input, .btn { font:inherit; border-radius:10px; min-height:46px; padding:10px 14px; }
+button, .btn { display:block; width:100%; margin-top:8px; border:1px solid var(--secondary); background:var(--secondary); color:#fff; font-weight:600; text-align:center; text-decoration:none; cursor:pointer; transition:transform .15s, filter .15s; }
+button:hover, .btn:hover { filter:brightness(1.15); transform:translateY(-1px); }
+button:disabled { opacity:.45; cursor:default; transform:none; }
+.secondary { background:transparent; border-color:var(--accent); color:var(--accent); }
+input { width:100%; background:#0b1224; color:var(--text); border:1px solid #334a7d; }
+nav { display:flex; justify-content:space-between; gap:8px; font:14px ui-monospace, monospace; color:var(--accent); }
+nav a { color:var(--accent); }
+progress { width:100%; accent-color:var(--success); }
+table { width:100%; border-collapse:collapse; background:var(--primary); }
+th, td { padding:10px 6px; border-bottom:1px solid #24355f; text-align:left; overflow-wrap:anywhere; }
+.mute { position:fixed; right:10px; bottom:10px; width:46px; border-radius:50%; background:var(--primary); }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }

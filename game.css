@@ -1,0 +1,30 @@
+/* Halaman chapter, permainan, dan hasil */
+.chapter.locked { opacity:.5; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; }
+.tiles.desktop { padding:12px; border-radius:12px 12px 0 0; background:linear-gradient(135deg, #16366b, #0b1224); }
+.tile { margin:0; padding:10px 4px; font-size:12px; background:var(--primary); border-color:#334a7d; overflow-wrap:anywhere; }
+.tile b { display:block; font-size:30px; }
+.tile.active { border-color:var(--accent); box-shadow:0 0 12px #22d3ee88; }
+.taskbar { background:#050a16; border-radius:0 0 12px 12px; padding:6px 12px; font:12px ui-monospace, monospace; }
+.viewer { background:#f3ead2; color:#1f2937; border-radius:8px; padding:14px; margin:10px 0; }
+.viewer pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.6 ui-monospace, monospace; margin:8px 0 0; }
+.viewer p { margin:4px 0; font-size:14px; } .viewer h3 { text-align:center; color:#b91c1c; margin:8px 0; }
+.viewer img { margin:8px auto 0; width:100%; max-width:420px; }
+.calendar, .letters { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; text-align:center; margin-bottom:8px; }
+.calendar span { padding:5px 0; border:3px solid transparent; }
+.calendar .circled { border-color:#dc2626; border-radius:50%; font-weight:800; }
+.calendar .marked { text-decoration:underline 3px var(--secondary); }
+.letters div { background:#fff; border:1px solid #92794f; border-radius:4px; font:800 15px ui-monospace, monospace; }
+.letters span { display:block; border-top:1px solid #92794f; color:#b91c1c; }
+.suspects { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.suspects figure { margin:0; padding:6px; background:#f3ead2; color:#1f2937; text-align:center; font-size:12px; border-radius:4px; }
+.suspects img { width:100%; }
+label { display:block; margin:14px 0 6px; color:var(--muted); }
+.message { color:var(--warning); font-weight:600; min-height:24px; }
+.hint { border-left:3px solid var(--warning); padding-left:10px; }
+.inventory summary { cursor:pointer; font-weight:600; }
+.stamp { width:max-content; margin:24px auto; border:5px solid var(--success); color:var(--success); font-size:1.8rem; font-weight:800; padding:6px 18px; border-radius:8px; transform:rotate(-8deg); animation:stamp .5s ease-out; }
+@keyframes stamp { from { transform:scale(3); opacity:0; } }
+.shake { animation:shake .35s 2; }
+@keyframes shake { 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
+.score-big { font-size:4rem; margin:0; color:var(--accent); text-align:center; }

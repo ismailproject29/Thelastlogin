@@ -1,0 +1,8 @@
+/* Halaman awal */
+h1 { text-align:center; text-shadow:2px 0 #f43f5e, -2px 0 var(--accent); }
+.board { position:relative; border:6px solid #5b4330; border-radius:12px; overflow:hidden; box-shadow:0 12px 30px #0008; }
+.board img { width:100%; }
+.board::after { content:""; position:absolute; left:0; right:0; top:-20px; height:14px; background:#22d3ee44; animation:scan 4s linear infinite; }
+@keyframes scan { to { top:100%; } }
+.terminal { min-height:200px; font-family:ui-monospace, Consolas, monospace; white-space:pre-wrap; color:var(--accent); background:#050a16; }
+.warn { border-color:var(--warning); }
