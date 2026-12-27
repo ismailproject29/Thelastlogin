@@ -54,7 +54,7 @@ const Game = {
       stage.suspects.forEach(s => {
         const card = el("figure");
         const img = el("img");
-        img.src = "assets/images/" + s.img + ".svg";
+        img.src = "" + s.img + ".svg";
         img.alt = s.name;
         card.append(img, el("b", s.name), el("figcaption", s.role));
         people.append(card);
